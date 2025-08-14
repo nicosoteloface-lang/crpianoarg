@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piano Online - Aprende Piano Desde Casa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .piano-icon {
+            font-size: 2.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .benefits-banner {
+            background: linear-gradient(45deg, #ffd700, #ffed4a);
+            color: #333;
+            text-align: center;
+            padding: 1rem;
+            margin: 2rem 0;
+            border-radius: 15px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 2rem 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section {
+            padding: 3rem 2rem;
+        }
+        
+        .section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            color: #333;
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+        
+        .course-header {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .course-level {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .beginner {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+        }
+        
+        .intermediate {
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            color: white;
+        }
+        
+        .advanced {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: white;
+        }
+        
+        .course-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .course-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .course-features {
+            text-align: left;
+            padding: 0 1.5rem 1.5rem;
+        }
+        
+        .course-features ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .course-features li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .course-features li:before {
+            content: "✓";
+            color: #4ecdc4;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .course-price {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: #f8f9fa;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .forum-section {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .forum-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .forum-feature {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .forum-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .benefits-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            margin: 10% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <span class="piano-icon">🎹</span>
+                Piano Online
+            </div>
+            <ul class="nav-links">
+                <li><a href="#cursos">Cursos</a></li>
+                <li><a href="#foro">Foro</a></li>
+                <li><a href="#beneficios">Beneficios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-secondary" onclick="openModal('loginModal')">Iniciar Sesión</a>
+                <a href="#" class="btn btn-primary" onclick="openModal('registerModal')">Registrarse</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Aprende Piano Online</h1>
+                <p>Domina el piano con nuestros cursos profesionales, únete a nuestra comunidad y obtén beneficios exclusivos</p>
+                <div class="hero-buttons">
+                    <a href="#cursos" class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2rem;">Ver Cursos</a>
+                    <a href="#contacto" class="btn btn-secondary" style="font-size: 1.2rem; padding: 1rem 2rem;">Contactanos</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="benefits-banner">
+                <h3>🎁 ¡BENEFICIOS EXCLUSIVOS! 🎁</h3>
+                <p>Accede a contenido premium, descuentos especiales y eventos en vivo - ¡Contactanos para más info!</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="main-content">
+                <section id="cursos" class="section">
+                    <h2>Nuestros Cursos</h2>
+                    <div class="courses-grid">
+                        <div class="course-card">
+                            <div class="course-header">
+                                <span class="course-level beginner">PRINCIPIANTE</span>
+                                <h3 class="course-title">Piano Básico</h3>
+                                <p class="course-description">Aprende desde cero con fundamentos sólidos</p>
+                            </div>
+                            <div class="course-features">
+                                <ul>
+                                    <li>20 lecciones en video HD</li>
+                                    <li>Ejercicios interactivos</li>
+                                    <li>Partituras descargables</li>
+                                    <li>Soporte en el foro</li>
+                                    <li>Certificado de finalización</li>
+                                </ul>
+                                <div class="course-price">
+                                    <button class="btn btn-primary" onclick="showContact()">Consultar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-header">
+                                <span class="course-level intermediate">INTERMEDIO</span>
+                                <h3 class="course-title">Piano Clásico</h3>
+                                <p class="course-description">Domina las técnicas clásicas y obras maestras</p>
+                            </div>
+                            <div class="course-features">
+                                <ul>
+                                    <li>30 lecciones avanzadas</li>
+                                    <li>Técnicas de interpretación</li>
+                                    <li>Obras de grandes compositores</li>
+                                    <li>Sesiones en vivo mensuales</li>
+                                    <li>Feedback personalizado</li>
+                                </ul>
+                                <div class="course-price">
+                                    <button class="btn btn-primary" onclick="showContact()">Consultar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-header">
+                                <span class="course-level advanced">AVANZADO</span>
+                                <h3 class="course-title">Piano Jazz & Blues</h3>
+                                <p class="course-description">Explora los estilos modernos y la improvisación</p>
+                            </div>
+                            <div class="course-features">
+                                <ul>
+                                    <li>25 lecciones especializadas</li>
+                                    <li>Técnicas de improvisación</li>
+                                    <li>Armonía moderna</li>
+                                    <li>Jam sessions virtuales</li>
+                                    <li>Acceso a backing tracks</li>
+                                </ul>
+                                <div class="course-price">
+                                    <button class="btn btn-primary" onclick="showContact()">Consultar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="foro" class="section forum-section">
+                    <h2>Foro de la Comunidad</h2>
+                    <p style="text-align: center; font-size: 1.2rem; margin-bottom: 3rem;">
+                        Conecta con otros estudiantes, comparte tu progreso y recibe ayuda de profesores
+                    </p>
+                    <div class="forum-features">
+                        <div class="forum-feature">
+                            <div class="forum-icon">💬</div>
+                            <h3>Discusiones</h3>
+                            <p>Participa en conversaciones sobre técnicas, teoría musical y experiencias</p>
+                        </div>
+                        <div class="forum-feature">
+                            <div class="forum-icon">🎵</div>
+                            <h3>Comparte tu Música</h3>
+                            <p>Sube tus interpretaciones y recibe feedback constructivo de la comunidad</p>
+                        </div>
+                        <div class="forum-feature">
+                            <div class="forum-icon">👨‍🏫</div>
+                            <h3>Profesores Online</h3>
+                            <p>Acceso directo a profesionales que responden tus dudas específicas</p>
+                        </div>
+                        <div class="forum-feature">
+                            <div class="forum-icon">🏆</div>
+                            <h3>Desafíos Semanales</h3>
+                            <p>Participa en retos musicales y gana reconocimientos</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="beneficios" class="section benefits-section">
+                    <h2>Beneficios Exclusivos</h2>
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🎁</div>
+                            <h3>Contenido Premium</h3>
+                            <p>Acceso a masterclasses exclusivas, partituras premium y contenido no disponible públicamente</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">💰</div>
+                            <h3>Planes Flexibles</h3>
+                            <p>Opciones de pago adaptadas a tu presupuesto con planes mensuales y promociones especiales</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">📱</div>
+                            <h3>App Móvil</h3>
+                            <p>Acceso completo a nuestra aplicación móvil para practicar en cualquier lugar</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🎪</div>
+                            <h3>Eventos en Vivo</h3>
+                            <p>Invitaciones a conciertos virtuales, workshops y eventos especiales solo para miembros</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🏅</div>
+                            <h3>Certificaciones</h3>
+                            <p>Certificados oficiales reconocidos y badges digitales para mostrar tu progreso</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🎯</div>
+                            <h3>Seguimiento Personalizado</h3>
+                            <p>Plan de estudios adaptado a tu ritmo y metas personales de aprendizaje</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Sección de Contacto -->
+    <section id="contacto" class="section" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; margin: 2rem 0; border-radius: 20px;">
+        <div class="container">
+            <h2>Contacto</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <div style="text-align: center; padding: 2rem; background: rgba(255, 255, 255, 0.1); border-radius: 15px; backdrop-filter: blur(10px);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📞</div>
+                    <h3>Teléfono</h3>
+                    <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">+54 11 1234-5678</p>
+                    <p>Lun a Vie: 9:00 - 18:00hs</p>
+                </div>
+                <div style="text-align: center; padding: 2rem; background: rgba(255, 255, 255, 0.1); border-radius: 15px; backdrop-filter: blur(10px);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📧</div>
+                    <h3>Email</h3>
+                    <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">info@pianoonline.com</p>
+                    <p>Respuesta en 24hs</p>
+                </div>
+                <div style="text-align: center; padding: 2rem; background: rgba(255, 255, 255, 0.1); border-radius: 15px; backdrop-filter: blur(10px);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">💬</div>
+                    <h3>WhatsApp</h3>
+                    <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">+54 9 11 1234-5678</p>
+                    <a href="https://wa.me/5491112345678" target="_blank" style="color: #4ecdc4; text-decoration: none;">Enviar mensaje</a>
+                </div>
+                <div style="text-align: center; padding: 2rem; background: rgba(255, 255, 255, 0.1); border-radius: 15px; backdrop-filter: blur(10px);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📍</div>
+                    <h3>Ubicación</h3>
+                    <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">Buenos Aires, Argentina</p>
+                    <p>Clases presenciales y online</p>
+                </div>
+            </div>
+            
+            <!-- Formulario de Contacto -->
+            <div style="max-width: 600px; margin: 3rem auto; background: rgba(255, 255, 255, 0.1); padding: 2rem; border-radius: 15px; backdrop-filter: blur(10px);">
+                <h3 style="text-align: center; margin-bottom: 2rem;">Envíanos un mensaje</h3>
+                <form id="contactForm">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Nombre completo:</label>
+                        <input type="text" required style="width: 100%; padding: 0.8rem; border: none; border-radius: 8px; font-size: 1rem;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email:</label>
+                        <input type="email" required style="width: 100%; padding: 0.8rem; border: none; border-radius: 8px; font-size: 1rem;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Teléfono:</label>
+                        <input type="tel" style="width: 100%; padding: 0.8rem; border: none; border-radius: 8px; font-size: 1rem;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Curso de interés:</label>
+                        <select style="width: 100%; padding: 0.8rem; border: none; border-radius: 8px; font-size: 1rem;">
+                            <option value="">Selecciona un curso</option>
+                            <option value="basico">Piano Básico</option>
+                            <option value="clasico">Piano Clásico</option>
+                            <option value="jazz">Piano Jazz & Blues</option>
+                            <option value="consulta">Consulta general</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Mensaje:</label>
+                        <textarea rows="4" style="width: 100%; padding: 0.8rem; border: none; border-radius: 8px; font-size: 1rem; resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem;">Enviar mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Piano Online. Todos los derechos reservados.</p>
+            <p>Aprende piano desde casa con los mejores profesores</p>
+        </div>
+    </footer>
+
+    <!-- Modal de Login -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <form>
+                <div class="form-group">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña:</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Registro -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Registrarse</h2>
+            <form>
+                <div class="form-group">
+                    <label for="registerName">Nombre:</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email:</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Contraseña:</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Crear Cuenta</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Funciones para modales
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Cerrar modal al hacer clic fuera
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // Smooth scroll para navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animación de entrada para las cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar animación a las cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.course-card, .forum-feature, .benefit-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+                observer.observe(card);
+            });
+        });
+
+        // Función para mostrar contacto
+        function showContact() {
+            document.getElementById('contacto').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Manejar envío del formulario de contacto
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por tu consulta! Te contactaremos pronto para brindarte toda la información sobre nuestros cursos.');
+            this.reset();
+        });
+
+        // Funcionalidad de los botones de consulta
+        document.querySelectorAll('.course-card .btn-primary').forEach(button => {
+            button.addEventListener('click', function() {
+                showContact();
+            });
+        });
+    </script>
+</body>
+</html>
